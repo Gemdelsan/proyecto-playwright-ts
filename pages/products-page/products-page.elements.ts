@@ -9,16 +9,12 @@ export class ProductsPageElements {
 
     get icons() {
         return {
-            cart: this.page.locator('#shopping_cart_container svg'),
+            cart: this.page.locator('#shopping_cart_container'),
         };
     }
 
-    get buttons() {
-        return {
-            addCart: (productName: string) => {
-                return this.page.locator(`//div[normalize-space(.)="${productName}"]//ancestor::div[@class="inventory_item"]//button`);
-            }
-            
-        };
-    }
+    addCartButton = (productName: string) => {
+    return this.page.locator(`//div[normalize-space(.)="${productName}"]//ancestor::div[@class="inventory_item"]//button`);
+};
+   
 }
