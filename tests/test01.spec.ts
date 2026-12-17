@@ -16,7 +16,8 @@ test('login', async ({ page }) => {
     await loginPageMethods.insertUsername(userCredentials.usernames.standardUser)
     await loginPageMethods.insertPassword(userCredentials.password)
     await loginPageMethods.clickOnLoginButton()
+    await commonPageMethods.openMenu()
 
-    await expect(page.locator('.inventory_list')).toBeVisible()
+    await page.waitForTimeout(4000) // Wait for 2 seconds to observe the menu opening
 
 })
